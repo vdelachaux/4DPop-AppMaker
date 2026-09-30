@@ -69,6 +69,22 @@ This file is distributed under the same license as the 4D product package.
                <source>The build is achieved</source>
                <target>La génération est terminée</target>
             </trans-unit>
+            <trans-unit id="appmaker.notarizationTargetMissing" resname="notarizationTargetMissing">
+               <source>Notarization target is missing.</source>
+               <target>La cible de notarisation est absente.</target>
+            </trans-unit>
+            <trans-unit id="appmaker.notarizationProfileMissing" resname="notarizationProfileMissing">
+               <source>No notarization keychain profile defined.</source>
+               <target>Aucun profil de trousseau de notarisation n'est défini.</target>
+            </trans-unit>
+            <trans-unit id="appmaker.notarizationComponentMissing" resname="notarizationComponentMissing">
+               <source>The mounted DMG does not contain a component.</source>
+               <target>Le DMG monté ne contient aucun composant.</target>
+            </trans-unit>
+            <trans-unit id="appmaker.notarizationComponentReplacementFailed" resname="notarizationComponentReplacementFailed">
+               <source>Unable to replace the notarized component.</source>
+               <target>Impossible de remplacer le composant notarisé.</target>
+            </trans-unit>
          </group>
          <group resname="Editor">
             <trans-unit id="2BK+_TSu1xpp9U4rhRxy2w" resname="alphaSize">

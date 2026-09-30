@@ -237,17 +237,7 @@ Function run($withUI : Boolean) : Boolean
 		If ($success)
 			
 			// Notarize & staple
-			//$success:=This.notarize()
-			//Case of 
-			////______________________________________________________
-			//: (This.target.parent.name="Components")
-			//$success:=This.notarizelib4D()
-			////______________________________________________________
-			//Else 
-			//// Notarize & staple
-			//$success:=This.notarize()
-			////______________________________________________________
-			//End case 
+			$success:=This:C1470.notarize()
 			
 		End if 
 	End if 
@@ -479,10 +469,24 @@ Function notarize() : Boolean
 	
 	var $success : Boolean
 	var $dmg; $zip : 4D:C1709.File
-	var $root; $stapled : 4D:C1709.Folder
+	var $root; $destination; $stapled : 4D:C1709.Folder
 	var $ditto : cs:C1710.ditto
 	var $hdutil : cs:C1710.hdutil
 	var $notarytool : cs:C1710.notarytool
+	
+	If ((This:C1470.target=Null:C1517) || (Not:C34(This:C1470.target.exists)))
+		
+		This:C1470._error(Localized string:C991("notarizationTargetMissing"))
+		return 
+		
+	End if 
+	
+	If ((This:C1470.credentials=Null:C1517) || (Length:C16(This:C1470.credentials.keychainProfile)=0))
+		
+		This:C1470._error(Localized string:C991("notarizationProfileMissing"))
+		return 
+		
+	End if 
 	
 	$root:=This:C1470.target.parent.parent
 	
@@ -509,27 +513,44 @@ Function notarize() : Boolean
 						
 						// Get the stapled element
 						$stapled:=$hdutil.disk.folders().pop()
+						If (($stapled=Null:C1517) || (Not:C34($stapled.exists)))
+							
+							This:C1470._error(Localized string:C991("notarizationComponentMissing"))
+						
+						Else 
 						
 						// Replace the original component
-						$stapled.copyTo($dmg.parent.folder("Components"); fk overwrite:K87:5)
+						$destination:=$dmg.parent.folder("Components")
+						$stapled.copyTo($destination; fk overwrite:K87:5)
+						$destination:=$destination.folder($stapled.name)
 						
-						// Create an archive to preserve the stapple ticket
-						$zip:=$root.file(Replace string:C233(This:C1470.target.name; " "; "-")+".zip")
-						$zip.delete()
-						
-						$ditto:=cs:C1710.ditto.new($stapled; $zip; {keepParent: False:C215})
-						
-						If ($ditto.archive())
+						If ($destination.exists)
 							
-							$success:=True:C214
+							// Create an archive to preserve the stapple ticket
+							$zip:=$root.file(Replace string:C233(This:C1470.target.name; " "; "-")+".zip")
+							$zip.delete()
 							
-							// Delete dmg file
-							$dmg.delete()
+							$ditto:=cs:C1710.ditto.new($stapled; $zip; {keepParent: False:C215})
+							
+							If ($ditto.archive())
+								
+								$success:=True:C214
+								
+								// Delete dmg file
+								$dmg.delete()
+								
+							Else 
+								
+								This:C1470._error($ditto.lastError)
+								
+							End if 
 							
 						Else 
 							
-							This:C1470._error($ditto.lastError)
+							This:C1470._error(Localized string:C991("notarizationComponentReplacementFailed"))
 							
+						End if 
+						
 						End if 
 						
 						// Unmount the virtual disk
