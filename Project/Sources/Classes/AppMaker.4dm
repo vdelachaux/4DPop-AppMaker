@@ -234,7 +234,7 @@ Function run($withUI : Boolean) : Boolean
 		// Sign the component
 		$success:=This:C1470.sign()
 		
-		If ($success)
+		If ($success) & False:C215
 			
 			// Notarize & staple
 			$success:=This:C1470.notarize()
@@ -516,41 +516,41 @@ Function notarize() : Boolean
 						If (($stapled=Null:C1517) || (Not:C34($stapled.exists)))
 							
 							This:C1470._error(Localized string:C991("notarizationComponentMissing"))
-						
+							
 						Else 
-						
-						// Replace the original component
-						$destination:=$dmg.parent.folder("Components")
-						$stapled.copyTo($destination; fk overwrite:K87:5)
-						$destination:=$destination.folder($stapled.name)
-						
-						If ($destination.exists)
 							
-							// Create an archive to preserve the stapple ticket
-							$zip:=$root.file(Replace string:C233(This:C1470.target.name; " "; "-")+".zip")
-							$zip.delete()
+							// Replace the original component
+							$destination:=$dmg.parent.folder("Components")
+							$stapled.copyTo($destination; fk overwrite:K87:5)
+							$destination:=$destination.folder($stapled.name)
 							
-							$ditto:=cs:C1710.ditto.new($stapled; $zip; {keepParent: False:C215})
-							
-							If ($ditto.archive())
+							If ($destination.exists)
 								
-								$success:=True:C214
+								// Create an archive to preserve the stapple ticket
+								$zip:=$root.file(Replace string:C233(This:C1470.target.name; " "; "-")+".zip")
+								$zip.delete()
 								
-								// Delete dmg file
-								$dmg.delete()
+								$ditto:=cs:C1710.ditto.new($stapled; $zip; {keepParent: False:C215})
+								
+								If ($ditto.archive())
+									
+									$success:=True:C214
+									
+									// Delete dmg file
+									$dmg.delete()
+									
+								Else 
+									
+									This:C1470._error($ditto.lastError)
+									
+								End if 
 								
 							Else 
 								
-								This:C1470._error($ditto.lastError)
+								This:C1470._error(Localized string:C991("notarizationComponentReplacementFailed"))
 								
 							End if 
 							
-						Else 
-							
-							This:C1470._error(Localized string:C991("notarizationComponentReplacementFailed"))
-							
-						End if 
-						
 						End if 
 						
 						// Unmount the virtual disk

@@ -70,3 +70,6 @@ DEV/
 # Added by user
 #--------------------------------
 /Components
+/buildApp.xml
+Settings/buildApp.4DSettings
+.github/.DS_Store

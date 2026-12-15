@@ -2,21 +2,13 @@
 // Form method : Editor
 // Created 30/05/08 by Vincent de Lachaux
 // ----------------------------------------------------
-// Description
-//
-// ----------------------------------------------------
-// Declarations
-var $Lon_event; $Lon_page : Integer
+var $e:=FORM Event:C1606
+var $page:=FORM Get current page:C276
 
-// ----------------------------------------------------
-// Initialisations
-$Lon_page:=FORM Get current page:C276
-
-// ----------------------------------------------------
 Case of 
 		
 		//______________________________________________________
-	: (Form event code:C388=On Load:K2:1)
+	: ($e.code=On Load:K2:1)
 		
 		Form:C1466.refresh:=Formula:C1597(SET TIMER:C645(-1))
 		Form:C1466.key:=Formula:C1597(key_UPDATE)
@@ -38,32 +30,32 @@ Case of
 		Form:C1466.refresh()
 		
 		//______________________________________________________
-	: (Form event code:C388=On Page Change:K2:54)
+	: ($e.code=On Page Change:K2:54)
 		
-		Form:C1466.load($Lon_page)
+		Form:C1466.load($page)
 		
 		//______________________________________________________
-	: (Form event code:C388=On Timer:K2:25)
+	: ($e.code=On Timer:K2:25)
 		
 		SET TIMER:C645(0)
 		
-		$Lon_event:=Form:C1466.action
+		var $actionCode : Integer:=Form:C1466.action
 		Form:C1466.action:=0
 		
 		Case of 
 				
 				//…………………………………………………………
-			: ($Lon_event=-1)
+			: ($actionCode=-1)
 				
-				Form:C1466.load($Lon_page)
+				Form:C1466.load($page)
 				
 				//…………………………………………………………
-			: ($Lon_event=-2)
+			: ($actionCode=-2)
 				
 				Form:C1466.key()
 				
 				//…………………………………………………………
-			: ($Lon_event=-5)
+			: ($actionCode=-5)
 				
 				Form:C1466.key()
 				
@@ -77,13 +69,13 @@ Case of
 		End if 
 		
 		//______________________________________________________
-	: (Form event code:C388=On Resize:K2:27)
+	: ($e.code=On Resize:K2:27)
 		
 		_o_Obj_CENTER("icon.run"; "_gabarit")
 		_o_Obj_CENTER("tips.run"; "_gabarit"; Horizontally centered:K39:1)
 		
 		//______________________________________________________
-	: (Form event code:C388=On Close Box:K2:21)
+	: ($e.code=On Close Box:K2:21)
 		
 		CLEAR LIST:C377(Form:C1466.buildApp)
 		

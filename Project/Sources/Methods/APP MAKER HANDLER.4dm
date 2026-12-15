@@ -15,10 +15,12 @@ Case of
 		// ================================================================================
 	: (Length:C16($action)=0)  // No parameter
 		
+		var $methodName:=Current method name:C684
+		
 		Case of 
 				
 				// ……………………………………………………………………
-			: (Method called on error:C704=Current method name:C684)
+			: (Method called on error:C704=$methodName)
 				
 				// Error managemnt routine
 				
@@ -26,7 +28,7 @@ Case of
 			Else 
 				
 				// This method must be executed in a new process
-				BRING TO FRONT:C326(New process:C317(Current method name:C684; 0; "$"+Current method name:C684; "_open"; *))
+				BRING TO FRONT:C326(New process:C317($methodName; 0; "$"+$methodName; "_open"; *))
 				
 				// ……………………………………………………………………
 		End case 

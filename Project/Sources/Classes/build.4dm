@@ -139,11 +139,19 @@ Function run($noProgress : Boolean) : Boolean
 			
 			If (This:C1470.success)
 				
-				var $o : Object:=This:C1470.buildStatus.query("message = :1"; "Start copying files : @").pop()
+				var $o : Object:=This:C1470.buildStatus.query("message IN :1"; ["Start copying files : @"; "Début de copie des fichiers : @"]).first()
 				
 				If ($o#Null:C1517)
 					
-					var $folder : 4D:C1709.Folder:=File:C1566(Replace string:C233($o.message; "Start copying files : "; ""); fk platform path:K87:2).parent
+					If (Get database localization:C1009(User system localization:K5:23)="fr")
+						
+						var $folder : 4D:C1709.Folder:=File:C1566(Replace string:C233($o.message; "Début de copie des fichiers : "; ""); fk platform path:K87:2).parent
+						
+					Else 
+						
+						$folder:=File:C1566(Replace string:C233($o.message; "Start copying files : "; ""); fk platform path:K87:2).parent
+						
+					End if 
 					
 					If ($folder.exists)
 						

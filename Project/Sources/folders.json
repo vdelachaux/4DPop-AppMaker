@@ -26,7 +26,8 @@
 		"methods": [
 			"AppMaker_RunProject",
 			"testAfter",
-			"testBefore"
+			"testBefore",
+			"UPDATE BUILD SETTINGS"
 		]
 	},
 	"♻️ LIBRAIRIES": {
