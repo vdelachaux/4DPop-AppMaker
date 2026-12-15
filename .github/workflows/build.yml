@@ -5,12 +5,10 @@ on:
     paths:
       - '**.4dm'
       - '.github/workflows/**'
-      - '.github/actions/**'
   pull_request:
     paths:
       - '**.4dm'
       - '.github/workflows/**'
-      - '.github/actions/**'
   workflow_dispatch:
 
 jobs:
@@ -25,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Prepare build inputs
-        uses: ./.github/actions/prepare-build-inputs
+        uses: vdelachaux/prepare-build-inputs@main
         with:
           component-name: 4DPop AppMaker
 
