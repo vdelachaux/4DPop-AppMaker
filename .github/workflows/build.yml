@@ -88,8 +88,8 @@ jobs:
       - name: Remove packaged component from build inputs
         shell: bash
         run: |
-          rm -rf "BUILD/Components/*"
-
+          rm -rf "BUILD/Components/4DPop AppMaker.4dbase"
+    
       - name: Build
         uses: 4d/build4d-action@main
         with:
