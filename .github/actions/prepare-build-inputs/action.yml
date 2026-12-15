@@ -87,12 +87,9 @@ runs:
         }
 
     - name: Remove packaged component from build inputs
-      shell: pwsh
+      shell: bash
       env:
         COMPONENT_NAME: ${{ inputs.component-name }}
         PACKAGED_COMPONENTS_DIRECTORY: ${{ inputs.packaged-components-directory }}
       run: |
-        $componentPath = Join-Path $env:PACKAGED_COMPONENTS_DIRECTORY "$env:COMPONENT_NAME.4dbase"
-        if (Test-Path -LiteralPath $componentPath) {
-          Remove-Item -LiteralPath $componentPath -Recurse -Force -ErrorAction Stop
-        }
+        rm -rf -- "${PACKAGED_COMPONENTS_DIRECTORY}/${COMPONENT_NAME}.4dbase"

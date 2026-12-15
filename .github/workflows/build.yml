@@ -5,10 +5,12 @@ on:
     paths:
       - '**.4dm'
       - '.github/workflows/**'
+      - '.github/actions/**'
   pull_request:
     paths:
       - '**.4dm'
       - '.github/workflows/**'
+      - '.github/actions/**'
   workflow_dispatch:
 
 jobs:
