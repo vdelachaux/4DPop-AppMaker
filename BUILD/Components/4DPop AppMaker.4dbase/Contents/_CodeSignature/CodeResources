@@ -158,7 +158,7 @@
 		</data>
 		<key>Resources/InfoPlist.strings</key>
 		<data>
-		zSzs+zDR364diZWmcVpHjo28Pzw=
+		WpMh3gGn/UJlkV6zf92dzE5m004=
 		</data>
 		<key>Resources/InfoPlist.template</key>
 		<data>
@@ -469,7 +469,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			iJiLsx8fEa4TP+09SZH9aVhCSBw=
+			WpCHirwQqrw+Vpov+gZFYVEEuDU=
 			</data>
 			<key>requirement</key>
 			<string>identifier "4DPop AppMaker.4DZ" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = DYRKW64QA9</string>
@@ -478,11 +478,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			S/XdVJJv7uNosfdXnDWcB3R8e2A=
+			2VrNVczdoDpzt218GI5gbJhZN+g=
 			</data>
 			<key>hash2</key>
 			<data>
-			neqjrbCvndfmFHLlELogQbT3/+smEDl4wP7kPjVZTZI=
+			jkpeXRp+/dzT67pTQvaFPnBAGtq0+TOrD5MkllkZkTY=
 			</data>
 		</dict>
 		<key>Resources/4DPop constants.xlf</key>
@@ -907,11 +907,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			zSzs+zDR364diZWmcVpHjo28Pzw=
+			WpMh3gGn/UJlkV6zf92dzE5m004=
 			</data>
 			<key>hash2</key>
 			<data>
-			aJsZ1T87rqN52Gxm2HhSwW7fF9XCcCzzacZpuu5HLPk=
+			UDpxGu5FRdDW8UJ6ovUzs4/PW3V7BDayYX3z+Pj2+Vs=
 			</data>
 		</dict>
 		<key>Resources/InfoPlist.template</key>
