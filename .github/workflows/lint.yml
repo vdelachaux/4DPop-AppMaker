@@ -29,4 +29,4 @@ jobs:
           sudo apt-get update
           sudo apt-get install libxml2-utils
           # shellcheck disable=2046
-          find . \( -name "*.xlf" -o -name '*.4DCatalog' -o -name "*.4DSettings" -o -name "*.svg" \) ! -path './Resources/BuildApp.4DSettings' -type f -exec xmllint --noout '{}' +
+          find . \( -name "*.xlf" -o -name '*.4DCatalog' -o -name "*.4DSettings" -o -name "*.svg" \) ! -path './Resources/BuildApp.4DSettings' ! -path './BUILD/Components/4DPop AppMaker.4dbase/Contents/Resources/BuildApp.4DSettings' -type f -exec xmllint --noout '{}' +
